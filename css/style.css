@@ -1,0 +1,110 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+.site-header {
+    position: absolute;
+    z-index: 2;
+    top: 2.2vh;
+    left: 1.2vw;
+    font-size: 12px;
+}
+
+.site-header a {
+    color: #001cff;
+    text-decoration: none;
+}
+
+body {
+    margin: 0;
+    background: #202020;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+.gallery {
+    height: 180vh;
+    margin: 0;
+    position: relative;
+}
+
+.track {
+    --gutter: 1vw;
+    display: grid;
+    width: 180vw;
+    height: 94vh;
+    position: sticky;
+    top: 6vh;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: repeat(14, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    row-gap: 4px;
+    padding: 0.55vw;
+    margin-top: 6vh;
+    background-color: #fff;
+    transform: translateX(var(--horizontal-shift, 0px));
+    will-change: transform;
+}
+
+.container {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    background: #4f4d4d;
+    transition: background-color 160ms ease;
+}
+
+.project-card {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+}
+
+.project-caption {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    width: 100%;
+    transform: translateX(-50%);
+    color: #001cff;
+    font-size: 12px;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.project-caption h1,
+.project-caption p {
+    margin: 0;
+    font: inherit;
+}
+
+.field-2 img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.container:hover,
+.container:focus-visible {
+    background: #b9a4a4;
+    outline: 2px solid #008cff;
+    outline-offset: 2px;
+}
+
+.field-1 { grid-column: 1 / span 1; grid-row: 1 / span 8; }
+.field-2 { grid-column: 2 / span 2; grid-row: 1 / span 12; }
+.field-3 { grid-column: 4 / span 1; grid-row: 1 / span 5; }
+.field-4 { grid-column: 5 / span 2; grid-row: 1 / span 11; }
+.field-5 { grid-column: 7 / span 1; grid-row: 1 / span 9; }
+.field-6 { grid-column: 8 / span 2; grid-row: 1 / span 7; }
+.field-7 { grid-column: 10 / span 2; grid-row: 1 / span 12; }
+.field-8 { grid-column: 12 / span 1; grid-row: 1 / span 6; }
+
