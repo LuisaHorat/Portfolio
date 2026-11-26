@@ -2,6 +2,13 @@
     box-sizing: border-box;
 }
 
+@font-face {
+    font-family: Bitcount;
+    src: url("../BitcountPropSingle-Medium.ttf") format("truetype");
+    font-weight: 500;
+    font-style: normal;
+}
+
 html,
 body {
     min-height: 100%;
@@ -18,10 +25,26 @@ header {
     padding: 18px 24px;
 }
 
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 1rem;
+    line-height: 1;
+}
+
 header a,
 footer {
     color: #001cff;
     font-size: 12px;
+}
+
+.site-header a,
+.site-header span {
+    color: #001cff;
+    font-family: Bitcount, Arial, sans-serif;
+    font-size: 1rem;
+    text-decoration: none;
 }
 
 .project-intro {
@@ -30,18 +53,71 @@ footer {
     color: #001cff;
 }
 
+.project-intro--raster {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 20px;
+    width: auto;
+    margin: 18vh 40px 11vh;
+}
+
+/* Das Grundraster gilt vorerst nur für die Seite 1.1. */
+.project-page--raster {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 20px;
+    padding-inline: 40px;
+}
+
+.project-page--raster > section {
+    grid-column: 1 / -1;
+}
+
+.project-page--raster .project-intro--raster {
+    margin-inline: 0;
+}
+
+.project-intro.project-intro--raster h1 {
+    position: fixed;
+    top: calc(18vh + 2.6rem);
+    left: 1rem;
+    grid-column: 1 / 2;
+    text-align: left;
+}
+
+.project-intro--raster p {
+    grid-column: 7 / 13;
+}
+
+.project-page--raster .project-images {
+    grid-column: 2 / 12;
+}
+
+.project-page--raster .image-placeholder {
+    width: 100%;
+}
+
+@media (max-width: 40rem) {
+    .project-intro.project-intro--raster h1,
+    .project-intro--raster p {
+        grid-column: 1 / -1;
+    }
+}
+
 .project-intro h1 {
-    margin: 0 0 12px;
-    font-size: 16px;
-    line-height: 1.2;
-    text-align: center;
+    margin: 0;
+    font-family: Bitcount, Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.4;
+    text-align: left;
 }
 
 .project-intro p {
     margin: 0;
-    font-size: 13px;
-    line-height: 1.35;
-    text-align: justify;
+    font-family: Bitcount, Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.4;
+    text-align: left;
 }
 
 .project-images {
@@ -50,6 +126,23 @@ footer {
     align-items: center;
     gap: 24px;
     padding-bottom: 8vh;
+}
+
+.project-images img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.project-images--full-bleed {
+    gap: 2px;
+    background-color: #fff;
+}
+
+.project-images__field {
+    width: 100%;
+    margin: 0;
+    background-color: #d1d1d1;
 }
 
 .image-placeholder {
@@ -65,6 +158,10 @@ footer {
 @media (max-width: 600px) {
     header {
         padding: 16px;
+    }
+
+    .project-intro.project-intro--raster h1 {
+        top: calc(7vh + 2.6rem);
     }
 
     .project-intro {
