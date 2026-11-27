@@ -4,8 +4,8 @@
 
 @font-face {
     font-family: Bitcount;
-    src: url("../BitcountPropSingle-Medium.ttf") format("truetype");
-    font-weight: 500;
+    src: url("../fonts/bitcount-prop-single-v3-latin-600.woff2") format("woff2");
+    font-weight: 600;
     font-style: normal;
 }
 
@@ -18,7 +18,7 @@ body {
     margin: 0;
     background: #fff;
     color: #111;
-    font-family: Arial, sans-serif;
+    font-family: Bitcount, Arial, sans-serif;
 }
 
 header {
@@ -26,10 +26,14 @@ header {
 }
 
 .site-header {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0.8rem 1rem;
+    padding: 1.875rem;
     line-height: 1;
 }
 
@@ -58,7 +62,7 @@ footer {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: 20px;
     width: auto;
-    margin: 18vh 40px 11vh;
+    margin: calc(18vh + 2.6rem) 1.875rem 11vh;
 }
 
 /* Das Grundraster gilt vorerst nur für die Seite 1.1. */
@@ -66,7 +70,7 @@ footer {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: 20px;
-    padding-inline: 40px;
+    padding-inline: 1.875rem;
 }
 
 .project-page--raster > section {
@@ -80,7 +84,7 @@ footer {
 .project-intro.project-intro--raster h1 {
     position: fixed;
     top: calc(18vh + 2.6rem);
-    left: 1rem;
+    left: 1.875rem;
     grid-column: 1 / 2;
     text-align: left;
 }
@@ -90,11 +94,18 @@ footer {
 }
 
 .project-page--raster .project-images {
-    grid-column: 2 / 12;
+    grid-column: 1 / -1;
+    margin-inline: -1.875rem;
 }
 
 .project-page--raster .image-placeholder {
     width: 100%;
+}
+
+.project-page--footer-overlay + footer {
+    position: relative;
+    z-index: 1;
+    margin-top: calc(-8vh - 3.75rem);
 }
 
 @media (max-width: 40rem) {
@@ -134,7 +145,32 @@ footer {
     height: auto;
 }
 
-.project-images--full-bleed {
+.project-images video {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.project-images .project-images__video--tall {
+    height: 46.25rem;
+    object-fit: contain;
+}
+
+.project-images .project-images__bild--zentriert {
+    width: min(41.875rem, 100%);
+    margin-inline: auto;
+}
+
+.project-images .project-images__bild--hoch {
+    width: auto;
+    max-width: 100%;
+    height: 56.25rem;
+    margin-inline: auto;
+    object-fit: contain;
+}
+
+.project-images--full-bleed,
+.project-images--separated {
     gap: 2px;
     background-color: #fff;
 }
@@ -143,6 +179,55 @@ footer {
     width: 100%;
     margin: 0;
     background-color: #d1d1d1;
+}
+
+.project-images__paar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    width: 100%;
+    padding: 30px;
+    background-color: #d1d1d1;
+}
+
+.project-images__paar .project-images__field {
+    background-color: transparent;
+}
+
+.project-images__paar img {
+    width: min(41.875rem, 100%);
+    margin-inline: auto;
+}
+
+.project-images__paar--square-images img {
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.project-images__videos {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 130px;
+    width: 100%;
+    margin-top: 128px;
+}
+
+.project-images__videos .project-images__field {
+    background-color: transparent;
+}
+
+.project-images__videos .project-images__video {
+    width: 100%;
+    height: 56.25rem;
+    object-fit: contain;
+}
+
+.project-images__field--spacious {
+    padding-block: 8.125rem;
+}
+
+.project-images__field--video-frame {
+    padding-block: 8.125rem;
 }
 
 .image-placeholder {
@@ -167,6 +252,10 @@ footer {
     .project-intro {
         margin-top: 7vh;
         margin-bottom: 7vh;
+    }
+
+    .project-intro--raster {
+        margin-top: calc(7vh + 2.6rem);
     }
 
     .image-placeholder {

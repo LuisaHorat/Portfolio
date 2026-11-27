@@ -4,8 +4,8 @@
 
 @font-face{
     font-family: Bitcount;
-    src: url('fonts/Bitcount.woff2') format('woff2');
-    font-weight: normal;
+    src: url('../fonts/bitcount-prop-single-v3-latin-600.woff2') format('woff2');
+    font-weight: 600;
 
 }
 html,
@@ -30,7 +30,7 @@ body {
 body {
     margin: 0;
     background: #ffffff;
-    font-family: Arial, sans-serif;
+    font-family: Bitcount, Arial, sans-serif;
     overflow: hidden;
 }
 
