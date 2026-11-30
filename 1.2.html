@@ -6,6 +6,7 @@
 	   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <link rel="stylesheet" href="/css/inhalt.style.css" />
+    <link rel="stylesheet" href="/css/page-transitions.css" />
 
     <title>TITEL FÜR BROWSERLEISTE EINGEBEN</title>
     <meta name="description" content="TEXT FÜR UNTERZEILE IN SUCHMASCHINEN HIER EINGEBEN" />
@@ -16,23 +17,37 @@
     <a href="index.html">Projects</a>
     <a href="about.html">About</a>
 </header>
-<main class="project-page">
+<main class="project-page project-page--footer-overlay">
     <section class="project-intro project-intro--raster">
         <h1>Unjust</h1>
-        <p>Ungleichheit zwischen Mann und Frau ist in unserer Gesellschaft tief verankert. Speziell in der Arbeitswelt werden Unterschiede gemacht, wo keine sein sollten. Das Plakat «Ungerecht» ruft mit einer einfachen körperlichen Geste zu Widerstand auf und fordert Veränderung. Begleitet wird diese Arbeit von einer Zeitung, die den Betrachter auf acht Seiten mit der Ungerechtigkeit in der Arbeitswelt konfrontiert. Visuell unterstützt durch die einfache Bildsprache, die «Frauenrollen» und «Männerrollen» zerstört.</p>
+        <p>Gender inequality is deeply entrenched in our society. Even today, women still have to fight harder to secure their rights. The “Ungerecht” poster uses a simple physical gesture to call for resistance and demand change. The deliberately minimalist visual style draws attention to the central message and makes it immediately understandable.</p>
     </section>
     <section class="project-images project-images--full-bleed" aria-label="Projektbilder">
-        <figure class="project-images__field">
+        <video class="project-images__video project-images__video--extra-hoch" autoplay muted loop playsinline preload="metadata" aria-label="Unjust-6-Video in Dauerschleife">
+            <source src="data/unjust-6.mp4" type="video/mp4" />
+            Dein Browser kann dieses Video nicht abspielen.
+        </video>
+        <div class="project-images__grid" aria-label="Vier Unjust-Fotografien in einem Raster">
+            <figure class="project-images__grid-feld">
+                <img src="data/unjust-1.webp" alt="Nahaufnahme einer Person mit geflochtenem Haar und dunklem Nadelstreifenanzug" width="3648" height="5472" />
+            </figure>
+            <figure class="project-images__grid-feld">
+                <img src="data/unjust-2.webp" alt="Fotografie aus der Unjust-Serie" width="3648" height="5472" loading="lazy" />
+            </figure>
+            <figure class="project-images__grid-feld">
+                <img src="data/unjust-3.webp" alt="Person in Nadelstreifenrock und roten Strumpfhosen" width="3648" height="5472" loading="lazy" />
+            </figure>
+            <figure class="project-images__grid-feld">
+                <img src="data/unjust-5.webp" alt="Beine in roten Strumpfhosen und braunen Schuhen" width="3648" height="5472" loading="lazy" />
+            </figure>
+        </div>
+        <figure class="project-images__field project-images__field--small-padding">
             <img class="project-images__bild project-images__bild--hoch" src="data/unjust-4.jpg" alt="Schwarz-weisses Plakat mit zwei Personen in dunkler Kleidung und dem Schriftzug «UN GERECHT»" width="3507" height="4960" />
         </figure>
-        <div class="image-placeholder" role="img" aria-label="Bildfeld 2"></div>
-        <div class="image-placeholder" role="img" aria-label="Bildfeld 3"></div>
-        <div class="image-placeholder" role="img" aria-label="Bildfeld 4"></div>
-        <div class="image-placeholder" role="img" aria-label="Bildfeld 5"></div>
     </section>
 </main>
 
-<footer>all projects
+<footer>Poster <br>2025
 
 </footer>
 </body>

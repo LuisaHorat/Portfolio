@@ -27,6 +27,10 @@ body.endlos-galerie .endlos-reihe a {
   padding: 0;
   list-style: none;
 }
+
+body.endlos-galerie .endlos-reihe > .project-card--touching {
+  margin-left: -2.5vw;
+}
  
 body.endlos-galerie .endlos-reihe img {
   display: block;
@@ -35,8 +39,8 @@ body.endlos-galerie .endlos-reihe img {
   max-width: 36vw;
   margin: 0;
 }
- 
-body.endlos-galerie .endlos-klein img { max-height: calc((100vh - var(--oben, 0px) - 7vh) * 0.6); }
+
+body.endlos-galerie .endlos-klein img { max-height: calc((100vh - var(--oben, 0px) - 7vh) * 0.6); max-width: 400px;}
 body.endlos-galerie .endlos-mittel img { max-height: calc((100vh - var(--oben, 0px) - 7vh) * 0.75); }
 body.endlos-galerie .endlos-gross img { max-height: calc((100vh - var(--oben, 0px) - 7vh) * 0.92); }
 
@@ -44,21 +48,58 @@ body.endlos-galerie .site-header {
   top: 0;
   right: 0;
   left: 0;
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 20px;
   align-items: center;
   padding: 1.875rem;
-  font-size: 1rem;
+  font-size: 16px;
   line-height: 1;
 }
 
-body.endlos-galerie footer {
-  position: absolute;
-  z-index: 2;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  padding: 0 24px 24px;
-  color: #001cff;
-  font-size: 12px;
+body.endlos-galerie .site-header a:first-child {
+  grid-column: 1;
+  justify-self: start;
 }
+
+body.endlos-galerie .site-header a:nth-child(2) {
+  grid-column: 12;
+  justify-self: end;
+}
+
+@media (max-width: 40rem) {
+  body.endlos-galerie .site-header {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    column-gap: 0;
+    row-gap: 0.5rem;
+  }
+
+  body.endlos-galerie .site-header a:first-child {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  body.endlos-galerie .site-header a:nth-child(2) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  body.endlos-galerie .endlos-reihe {
+    --gallery-top: max(7vh, 6.25rem);
+    padding-top: var(--gallery-top);
+  }
+
+  body.endlos-galerie .endlos-klein img {
+    max-height: calc((100vh - var(--oben, 0px) - var(--gallery-top)) * 0.6);
+  }
+
+  body.endlos-galerie .endlos-mittel img {
+    max-height: calc((100vh - var(--oben, 0px) - var(--gallery-top)) * 0.75);
+  }
+
+  body.endlos-galerie .endlos-gross img {
+    max-height: calc((100vh - var(--oben, 0px) - var(--gallery-top)) * 0.92);
+  }
+}
+

@@ -1,0 +1,31 @@
+/* Erlaubt weiche Übergänge zwischen Seiten derselben Website. */
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root) {
+    animation: seite-ausblenden 240ms ease both;
+}
+
+::view-transition-new(root) {
+    animation: seite-einblenden 240ms ease both;
+}
+
+@keyframes seite-ausblenden {
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes seite-einblenden {
+    from {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation-duration: 1ms;
+    }
+}
