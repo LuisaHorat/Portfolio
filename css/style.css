@@ -96,6 +96,7 @@ body {
     font-size: 16px;
     line-height: 1.2;
     text-align: center;
+    text-decoration: none;
 }
 
 .project-caption h1,

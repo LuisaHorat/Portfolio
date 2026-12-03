@@ -1,5 +1,6 @@
 const track = document.querySelector(".endlos-reihe");
 const items = [...track.children];
+const requestedProject = new URLSearchParams(window.location.search).get("projekt");
  
 let width = 0;
 let target = 0;
@@ -13,6 +14,18 @@ for (let i = 0; i < 2; i++) {
 function measure() {
   track.style.setProperty("--oben", track.getBoundingClientRect().top + "px");
   width = track.children[items.length].offsetLeft - items[0].offsetLeft;
+
+  // Ein Link von einer Projektseite übergibt die Nummer der Kachel, die mittig stehen soll.
+  if (requestedProject) {
+    const item = items.find((entry) => entry.querySelector("a")?.getAttribute("href") === `${requestedProject}.html`);
+
+    if (item) {
+      const itemRect = item.getBoundingClientRect();
+      const trackLeft = track.getBoundingClientRect().left;
+      current = itemRect.left - trackLeft + itemRect.width / 2 - window.innerWidth / 2;
+      target = current;
+    }
+  }
 }
  
 function animate() {
