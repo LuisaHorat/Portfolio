@@ -1,25 +1,33 @@
-const projectHeading = document.querySelector(".project-intro h1");
+if (document.querySelector(".project-page--footer-overlay")) {
+    function updateProjectArrow() {
+        document.body.toggleAttribute("data-gescrollt", window.scrollY > 0);
+    }
 
-if (projectHeading) {
-    // Ein Klick auf den Projekttitel scrollt in einer Sekunde an den Seitenanfang.
-    projectHeading.addEventListener("click", () => {
-        const startPosition = window.scrollY;
-        const startTime = performance.now();
-        const duration = 1000;
-
-        function scrollToTop(currentTime) {
-            const progress = Math.min((currentTime - startTime) / duration, 1);
-            const easedProgress = 1 - Math.pow(1 - progress, 3);
-            window.scrollTo(0, startPosition * (1 - easedProgress));
-
-            if (progress < 1) {
-                requestAnimationFrame(scrollToTop);
-            }
-        }
-
-        requestAnimationFrame(scrollToTop);
-    });
+    window.addEventListener("scroll", updateProjectArrow, { passive: true });
+    updateProjectArrow();
 }
+
+document.addEventListener("click", (event) => {
+    const projectHeading = event.target.closest(".project-page--footer-overlay .project-intro h1");
+    if (!projectHeading) return;
+
+    // Ein Klick auf einen Projekttitel scrollt in einer Sekunde an den Seitenanfang.
+    const startPosition = window.scrollY || document.documentElement.scrollTop;
+    const startTime = performance.now();
+    const duration = 1000;
+
+    function scrollToTop(currentTime) {
+        const progress = Math.min((currentTime - startTime) / duration, 1);
+        const easedProgress = 1 - Math.pow(1 - progress, 3);
+        window.scrollTo(0, startPosition * (1 - easedProgress));
+
+        if (progress < 1) {
+            requestAnimationFrame(scrollToTop);
+        }
+    }
+
+    requestAnimationFrame(scrollToTop);
+});
 
 const gallery = document.querySelector(".gallery");
 const track = document.querySelector(".track");

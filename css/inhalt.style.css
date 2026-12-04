@@ -16,7 +16,33 @@
     font-weight: 400;
     font-style: normal;
 }
+@font-face {
+    font-family: Repro;
+    src: url("../fonts/ABCReproTrial-Light.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+}
+@view-transition {
+    navigation: auto;
+}
 
+::view-transition-old(root) {
+    animation: fade-out 0.3s ease both;
+}
+
+::view-transition-new(root) {
+    animation: fade-in 0.3s ease both;
+}
+
+@keyframes fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
 html,
 body {
     min-height: 100vh;
@@ -29,6 +55,27 @@ body {
     font-family: Bitcount, Arial, sans-serif;
     font-size: 16px;
 }
+@view-transition {
+            navigation: auto;
+        }
+
+        ::view-transition-old(root) {
+            animation: fade-out 0.3s ease both;
+        }
+
+        ::view-transition-new(root) {
+            animation: fade-in 0.3s ease both;
+        }
+
+        @keyframes fade-out {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+
+        @keyframes fade-in {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
 
 header {
     padding: 18px 24px;
@@ -117,10 +164,29 @@ footer a {
 
 .project-intro.project-intro--raster h1 {
     position: fixed;
+    z-index: 1;
     top: calc(18vh + 2.6rem);
     left: 1.875rem;
     grid-column: 1 / 2;
     text-align: left;
+}
+
+.project-page--footer-overlay .project-intro h1::after {
+    display: inline-block;
+    width: 0.625rem;
+    height: 0.75rem;
+    margin-left: 0.5rem;
+    content: "";
+    background-color: currentColor;
+    -webkit-mask: url("../pfeil.svg") center / contain no-repeat;
+    mask: url("../pfeil.svg") center / contain no-repeat;
+    opacity: 0;
+    transition: opacity 160ms ease;
+    vertical-align: middle;
+}
+
+body[data-gescrollt] .project-page--footer-overlay .project-intro h1::after {
+    opacity: 1;
 }
 
 .project-intro--raster p {
@@ -139,7 +205,7 @@ footer a {
 .project-page--footer-overlay + footer {
     position: relative;
     z-index: 1;
-    margin-top: -3.75rem;
+    margin-top: -2.75rem;
     padding: 0 1.875rem;
 }
 
@@ -339,12 +405,15 @@ footer a {
 
 .schriftzug__zeile {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
+    gap: 0;
     align-items: center;
+    width: max-content;
+    margin-inline: auto;
 }
 
 .schriftzug__zeile--mitte {
-    width: 75%;
+    width: max-content;
     margin-inline: auto;
 }
 

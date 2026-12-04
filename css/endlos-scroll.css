@@ -38,6 +38,19 @@ body.endlos-galerie .endlos-reihe img {
   height: auto;
   max-width: 36vw;
   margin: 0;
+  transition: transform 180ms ease;
+}
+
+body.endlos-galerie .project-card > a:first-child {
+  position: relative;
+}
+
+body.endlos-galerie .project-card > a:first-child:hover {
+  z-index: 1;
+}
+
+body.endlos-galerie .project-card > a:first-child:hover img {
+  transform: scale(1.05);
 }
 
 body.endlos-galerie .endlos-klein img { max-height: calc((100vh - var(--oben, 0px) - 7vh) * 0.6); max-width: 400px;}

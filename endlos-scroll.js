@@ -6,6 +6,7 @@ let width = 0;
 let target = 0;
 let current = 0;
 let touchX = 0;
+let initialProjectCentered = false;
  
 for (let i = 0; i < 2; i++) {
   items.forEach((item) => track.append(item.cloneNode(true)));
@@ -16,14 +17,16 @@ function measure() {
   width = track.children[items.length].offsetLeft - items[0].offsetLeft;
 
   // Ein Link von einer Projektseite übergibt die Nummer der Kachel, die mittig stehen soll.
-  if (requestedProject) {
+  if (requestedProject && !initialProjectCentered) {
     const item = items.find((entry) => entry.querySelector("a")?.getAttribute("href") === `${requestedProject}.html`);
+    const image = item?.querySelector("img");
 
-    if (item) {
+    if (item && image?.complete && image.naturalWidth > 0) {
       const itemRect = item.getBoundingClientRect();
       const trackLeft = track.getBoundingClientRect().left;
       current = itemRect.left - trackLeft + itemRect.width / 2 - window.innerWidth / 2;
       target = current;
+      initialProjectCentered = true;
     }
   }
 }
@@ -60,7 +63,6 @@ addEventListener("touchmove", (e) => {
  
 addEventListener("load", measure);
 addEventListener("resize", measure);
-addEventListener("transitionend", measure);
  
 measure();
 animate();
